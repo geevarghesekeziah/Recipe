@@ -31,14 +31,13 @@ const UpdateRecipe = () => {
   const [image, setImage] = useState("");
   const [instructions, setInstructions] = useState("");
 
-  // Fetch recipes
+
   useEffect(() => {
     if (!recipe && !loading) {
       dispatch(fetchRecipes());
     }
   }, [dispatch, recipe, loading]);
 
-  // Display existing details
   useEffect(() => {
     if (recipe) {
       setName(recipe.name);
@@ -50,7 +49,6 @@ const UpdateRecipe = () => {
     }
   }, [recipe]);
 
-  // Upload image
   const handleImage = (e) => {
     const file = e.target.files[0];
 
@@ -65,7 +63,6 @@ const UpdateRecipe = () => {
     }
   };
 
-  // Update recipe
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -95,11 +92,9 @@ const UpdateRecipe = () => {
 
       <form onSubmit={handleSubmit}>
 
-        {/* Name */}
         <div className="mb-3">
           <label className="form-label">Recipe Name</label>
-
-          <input
+<input
             type="text"
             className="form-control"
             value={name}
@@ -108,7 +103,7 @@ const UpdateRecipe = () => {
           />
         </div>
 
-        {/* Image */}
+
         <div className="mb-3">
           <label className="form-label">Upload Image</label>
 
@@ -124,7 +119,6 @@ const UpdateRecipe = () => {
           <img src={image} alt="Preview" width="150" className="mb-3" />
         )}
 
-        {/* Cuisine */}
         <div className="mb-3">
           <label className="form-label">Cuisine</label>
 
@@ -137,7 +131,7 @@ const UpdateRecipe = () => {
           />
         </div>
 
-        {/* Instructions */}
+     
         <div className="mb-3">
           <label className="form-label">Instructions</label>
 

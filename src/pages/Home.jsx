@@ -14,10 +14,11 @@ const Home = () => {
 
   const [search, setSearch] = useState("");
 
-  useEffect(() => {
+useEffect(() => {
+  if (recipes.length === 0) {
     dispatch(fetchRecipes());
-  }, [dispatch]);
-
+  }
+}, [dispatch, recipes.length]);
   const filteredRecipes = recipes.filter((recipe) =>
     recipe.name.toLowerCase().includes(search.toLowerCase())
   );
